@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="planit.css">
+
+</head> 
+<style>
+    .logo{
+        font-size: 35px;
+        font-weight: bold;
+        font-family: 'Roboto', sans-serif;
+        text-align: left;
+        margin-left: 20px;
+        padding-bottom: 10px;
+        padding-top: 0px;
+    overflow-y: auto;  
+   
+     flex:1;
+  }
+    .navbar{
+        flex:-1;
+        display: flex;
+        justify-content: flex-end;
+        position:fixed ;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        width:98%;
+        padding: 0px 20px;
+        margin-right:18px;
+        padding-top:25px;
+        background-color: rgb(151, 204, 186);
+       
+        
+        }
+        .home8{
+            text-decoration: underline;
+            color: blue;
+        }
+    .navbar a{
+        color: black;
+        text-decoration: none;
+        padding: 0px 20px;
+        font-size: 18px;
+        font-family: 'Roboto', sans-serif;
+       
+    }
+    .navbar a:hover{
+        color: blue;    
+    }
+    .first{
+        height: 623px;
+        width: 100%;
+    
+
+    }
+    .content{
+        text-align: center;
+        padding: 100px;
+        font-size: 20px;
+        font-family: 'Roboto', sans-serif;
+        color: black;
+    }
+p{
+    font-size: 30px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 100px;
+    margin-top: 50px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+  input, button {
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 2px solid #333;
+  }
+</style>
+<body>
+<!-- for home page -->
+<div class="first"  id="home">
+<div class="two">
+    
+
+    
+    <div class="navbar">
+        <r class="logo">Planit</r>
+        <a href="#home" class="home8">Home</a>
+        <a href="#todo">To Do List</a>
+        <a href="#remind">Reminder</a>
+        <a href="#timer">Timer</a>
+        <a href="#about">About Us</a>
+    </div>
+</div>
+ 
+    <div class="content "> 
+    <p>Hello!  <br> <br> Drop what's on your mind here.</p>
+     
+    
+    
+    <P>Welcome to planIt website !</P><br>
+    <P>Organize your tasks and thoughts in one place.</P><br><br><br><br><br><br><br><br>
+    </div>
+  </div>
+</div> 
+<section class="fortodo" id="todo">
+    <br><br>
+<br><br>
+<div class="date col-12 col-lg-6 text-start">
+   
+   </section>
+    <section class="logo">
+    <p class="main">To Do List</p><br>
+    
+    <label for="date" class="dateinput class">
+          <input class="input" type="date">
+          <!-- <input type="month" placeholder="MM"> -->
+          
+
+    </label>
+   </section>
+
+</div>
+
+
+<div class="todo-wrapper">
+    <div class="header">
+        <input type="text" id="myInput" placeholder="Title...">
+        <span class="addBtn" onclick="newElement()">Add</span>
+    </div>
+    <ul id="myUL">
+        <li>Gym</li>
+        
+    </ul>
+</div>
+<br><br>
+<br><section id="remind">
+    <br><br>
+<br><br>
+<h1 style="text-align:center;" id > Reminder System</h1>
+
+<div style="text-align:center; margin-bottom:20px;">
+   
+    <input id="remDate" type="date" style="padding:5px;">
+    <input id="remTime" type="time" style="padding:5px;">
+    <button onclick="setReminder()" style="padding:6px 12px;">Set Reminder</button>
+</div>
+
+<div class="container">
+    <table>
+        <tr>
+            <th>N</th>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+            <th>Sun</th>
+        </tr>
+        <script>
+            for (let i=1;i<=6;i++){
+                document.write(`<tr>
+                    <td>${i}</td>
+                    <td><input class="cell" type="text"></td>
+                    <td><input class="cell" type="text"></td>
+                    <td><input class="cell" type="text"></td>
+                    <td><input class="cell" type="text"></td>
+                    <td><input class="cell" type="text"></td>
+                    <td><input class="cell" type="text"></td>
+                    <td><input class="cell" type="text"></td>
+                </tr>`);
+            }
+        </script>
+    </table>
+
+    <div id="stored">
+        <h2 style="text-align:center;">Reminders</h2>
+    </div>
+</div>
+
+<!-- Audio -->
+<audio id="reminderSound" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+
+</section>
+</section>
+<div class="main-container" style="margin-left: 60px;">
+    
+  <!-- Controls -->
+  <div class="controls" id="timer">
+    <br><br><br><br><br><br><br><br>
+    <label for="minutes">Set timer (minutes):</label>
+    <input type="number" id="minutes" min="1" placeholder="Minutes">
+    <button id="startBtn">Start</button>
+    <button id="pauseBtn">Pause | |</button>
+    <button id="resumeBtn">Resume </button>
+    <button id="toggleTimeBtn">Hide/Show Timer</button>
+    
+   <div class="timer-display" id="timerDisplay">00:00</div>
+  </div>
+
+  <!-- Battery in middle -->
+  <div class="battery-container">
+    <div class="battery">
+      <div class="battery-fill" id="fill"></div>
+      <div class="battery-tip"></div>
+    </div>
+  </div>
+
+  
+</div> <br><br><br><section id="about"><br><br><br>       
+        
+   
+<section id="about1">
+    <h2 class="about">About Us</h2>
+ <p class="about1">Our platform is built to simplify daily productivity by bringing reminders, 
+to-do lists, and timers together in one easy-to-use website. Designed for all audiences,
+ it helps you stay organized, manage time effectively, and focus on what matters most.<br>
+<br>
+Instead of juggling multiple apps, you can plan tasks, set reminders,
+ and track time in one unified place. Our goal is to provide a reliable and
+  professional productivity solution that supports better planning and consistent progress every day.<br>
+<br>
+We believe that simple tools create powerful habits. By keeping the experience clean and intuitive, 
+we help users turn plans into action and make better use of their time.<br>
+
+<h3>Contact Us</h3> 
+Email: tirsitattiti@gmail.com <br>
+Phone: +2516957438*
+</p>
+</section>
+</section>
+
+<script src="planit.js"></script>
+</body>
+</html>
